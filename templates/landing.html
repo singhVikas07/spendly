@@ -23,7 +23,7 @@
     </p>
     <div class="hero-cta-row">
         <a href="{{ url_for('register') }}" class="btn-hero">Create free account</a>
-        <a href="#" class="btn-hero">See how it works</a>
+        <a href="#" class="btn-hero" id="btn-how-it-works">See how it works</a>
     </div>
     <div class="app-window">
         <div class="app-window-chrome">
@@ -95,4 +95,57 @@
     </div>
 </section>
 
+<!-- YouTube modal -->
+<div id="video-modal" class="video-modal-overlay" aria-hidden="true">
+    <div class="video-modal-box">
+        <button class="video-modal-close" id="btn-close-modal" aria-label="Close">&times;</button>
+        <div class="video-modal-frame">
+            <iframe id="video-iframe" src="" frameborder="0"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var YOUTUBE_URL = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+    var modal  = document.getElementById("video-modal");
+    var iframe = document.getElementById("video-iframe");
+    var btnOpen  = document.getElementById("btn-how-it-works");
+    var btnClose = document.getElementById("btn-close-modal");
+
+    function openModal() {
+        iframe.src = YOUTUBE_URL;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        iframe.src = "";
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    btnOpen.addEventListener("click", function (e) {
+        e.preventDefault();
+        openModal();
+    });
+
+    btnClose.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+    });
+})();
+</script>
 {% endblock %}
